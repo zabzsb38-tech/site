@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030305">
+  <meta name="robots" content="noindex">
+  <title>Памятка для игроков</title>
+  <style>
+    @font-face {
+      font-family: Whisper;
+      src: url("assets/whisper.woff") format("woff");
+      font-display: swap;
+    }
+    html {
+      color-scheme: dark;
+      background: #030305;
+    }
+    body {
+      margin: 0;
+      box-sizing: border-box;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 8vh 5vw;
+      background:
+        radial-gradient(ellipse 38% 22% at 50% 73%, #31000740, transparent),
+        radial-gradient(ellipse 64% 65% at 50% 42%, #15151b 0%, #08090d 58%, #010103 100%);
+      color: #e6e2dc;
+      font: 32px/1.18 Whisper, "Courier New", monospace;
+      text-rendering: geometricPrecision;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    body::before {
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 190 190' width='190' height='190' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' opacity='.8' d='M0 0h190v190H0z'/%3E%3C/svg%3E");
+      opacity: .14;
+    }
+    body::after {
+      background: repeating-linear-gradient(transparent 0 2px, #0003 2px 3px);
+    }
+    ul {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-width: 17.55em;
+      text-shadow: -.035em 0 #801624a6, .035em 0 #11566b9c, 0 0 .3em #e2deff4a;
+    }
+    li {
+      position: relative;
+      padding-left: 1.05em;
+      text-wrap: balance;
+    }
+    li::before {
+      content: "*";
+      position: absolute;
+      left: 0;
+    }
+    li + li { margin-top: clamp(.45em, 3.6vh, 1em); }
+    span {
+      display: block;
+      margin: clamp(1em, 10vh, 2.8em) 0 0 -1.05em;
+      white-space: nowrap;
+      text-align: center;
+      color: #ea4146;
+      text-shadow: .045em 0 #810008, -.05em .075em #53000c, 0 0 .4em #ec0c2188;
+    }
+    a {
+      color: inherit;
+      text-decoration-thickness: .0625em;
+      text-underline-offset: .16em;
+      transition: color .25s, text-shadow .25s;
+    }
+    a:is(:hover, :focus-visible) {
+      color: #fff1e7;
+      text-shadow: .075em 0 #ff001a, -.05em .12em #86000b, 0 0 .55em #ff001a;
+    }
+    a:focus-visible { outline: 1px solid currentColor; outline-offset: .12em; }
+    ::selection { background: #770616; color: #fff; }
+    @media (min-width: 750px) { body { font-size: 38px; } }
+    @media (min-width: 930px) { body { font-size: 48px; } }
+    @media (min-width: 1680px) { body { font-size: 64px; } }
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        inset: -50px;
+        animation: grain 1s steps(1) infinite;
+      }
+      @keyframes grain {
+        20% { transform: translate(31px, -15px); }
+        40% { transform: translate(-18px, 40px); }
+        60% { transform: translate(7px, 22px); }
+        80% { transform: translate(-29px, -17px); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <ul id="player-note" role="list">
+      <li>Не ищи ответов.</li>
+      <li>Не верь голосам в темноте.</li>
+      <li>Не верь улыбкам.</li>
+      <li>Не верь всему, что ты видишь. <span>Я <a href="#">жду</a> тебя.</span></li>
+    </ul>
+  </main>
+  <script>
+    const placeholder = document.querySelector('a[href="#"]');
+    if (placeholder) placeholder.addEventListener('click', event => event.preventDefault());
+  </script>
+</body>
+</html>
