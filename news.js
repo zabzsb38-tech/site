@@ -13,7 +13,7 @@ const labels = {
 };
 const copy = (selector, root = original) => find(selector, root).textContent;
 const staff = {
-  editor: 'Эдди Тор',
+  editor: 'Андерсон Фан',
   reporter: copy('.byline strong'),
   sports: 'Скорри Филд',
   photographer: copy('.photographer')
